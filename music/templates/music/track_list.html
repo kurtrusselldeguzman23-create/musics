@@ -1,0 +1,97 @@
+{% extends 'music/base.html' %}
+
+{% block content %}
+  <!-- Top row: Title + Upload button -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+    <h1>All Tracks</h1>
+
+    {% if user.is_authenticated %}
+      <a href="{% url 'upload_track' %}" class="btn" style="
+        padding: 0.8rem 1.6rem;
+        font-size: 1.1rem;
+        white-space: nowrap;
+      ">
+        + Upload New Song
+      </a>
+    {% endif %}
+  </div>
+
+  {% for track in tracks %}
+    <div class="track" style="
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    ">
+      <!-- Separated Play Button -->
+      <button class="play-btn" style="
+        width: 50px;
+        height: 50px;
+        background: var(--accent-red);
+        border: none;
+        border-radius: 50%;
+        color: white;
+        font-size: 1.6rem;
+        cursor: pointer;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+      " onclick="playSong('{{ track.audio_file.url }}', '{{ track.title }}', '{{ track.artist|default:'Unknown' }}')">
+        ▶
+      </button>
+
+      <!-- Song Info -->
+      <div style="flex: 1;">
+        <div class="track-title" style="font-size: 1.2rem; font-weight: 600;">
+          {{ track.title }}
+        </div>
+        <div class="track-artist" style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem;">
+          {% if track.artist %}{{ track.artist }}{% else %}Unknown{% endif %}
+          • {{ track.uploaded_by|default:"Anonymous" }}
+        </div>
+      </div>
+
+      <!-- ⋮ Menu -->
+      <div class="track-menu" style="position: relative;">
+        <button class="menu-btn" style="
+          background: none;
+          border: none;
+          color: var(--text-secondary);
+          font-size: 1.4rem;
+          cursor: pointer;
+          padding: 0.4rem 0.8rem;
+        " onclick="toggleMenu('menu-{{ track.id }}')">⋮</button>
+
+        <div id="menu-{{ track.id }}" class="track-dropdown" style="
+          display: none;
+          position: absolute;
+          right: 0;
+          top: 100%;
+          background: var(--bg-secondary);
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          min-width: 160px;
+          box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+          z-index: 50;
+        ">
+          <a href="#" class="dropdown-item" onclick="queueTrack({{ track.id }}); return false;">
+            Queue
+          </a>
+          <a href="#" class="dropdown-item" onclick="showAddToPlaylist({{ track.id }}); return false;">
+            Add to Playlist
+          </a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p style="text-align: center; color: var(--text-secondary); padding: 3rem 0;">
+      No tracks yet — be the first to upload!
+    </p>
+  {% endfor %}
+{% endblock %}

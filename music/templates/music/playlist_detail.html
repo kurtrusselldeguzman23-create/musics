@@ -1,0 +1,33 @@
+{% extends 'music/base.html' %}
+
+{% block title %}{{ playlist.name }}{% endblock %}
+
+{% block content %}
+  <h1>{{ playlist.name }}</h1>
+  <p>{{ playlist.description }}</p>
+
+  <h2>Add a Song</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Add Song</button>
+  </form>
+
+  <h2>Songs in this Playlist ({{ playlist.tracks.count }})</h2>
+
+  {% for track in playlist.tracks.all %}
+    <div class="track">
+      <div class="track-header">
+        <div>
+          <div class="track-title">{{ track.title }}</div>
+          <div class="track-artist">{{ track.artist|default:"Unknown" }} • by {{ track.uploaded_by }}</div>
+        </div>
+      </div>
+      <audio controls>
+        <source src="{{ track.audio_file.url }}" type="audio/mpeg">
+      </audio>
+    </div>
+  {% empty %}
+    <p>No songs yet. Add some!</p>
+  {% endfor %}
+{% endblock %}

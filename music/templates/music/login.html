@@ -1,0 +1,61 @@
+{% extends 'music/base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+  <div style="max-width: 480px; margin: 60px auto; padding: 0 20px;">
+    <h1 style="text-align:center; color: var(--accent-red); margin-bottom: 30px;">Login</h1>
+
+    {% if form.errors %}
+      <div style="background: rgba(230,57,70,0.15); color: #ffcccc; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align:center; border: 1px solid #b32d38;">
+        Invalid username or password.<br>Please try again.
+      </div>
+    {% endif %}
+
+    <form method="post" style="background: var(--bg-secondary); padding: 30px; border-radius: 12px; border: 1px solid var(--border);">
+      {% csrf_token %}
+
+      <div style="margin-bottom: 20px;">
+        <label for="{{ form.username.id_for_label }}" style="display:block; margin-bottom: 8px; color: var(--text-secondary);">
+          Username
+        </label>
+        {{ form.username }}
+      </div>
+
+      <div style="margin-bottom: 25px;">
+        <label for="{{ form.password.id_for_label }}" style="display:block; margin-bottom: 8px; color: var(--text-secondary);">
+          Password
+        </label>
+        {{ form.password }}
+      </div>
+
+      <!-- Add this to force password field to look the same as username -->
+      <style>
+        input[type="password"] {
+          background: #222 !important;
+          color: white !important;
+          border: 1px solid #444 !important;
+          border-radius: 6px !important;
+          padding: 0.9rem !important;
+          width: 100% !important;
+          font-size: 1rem !important;
+        }
+        input[type="password"]::placeholder {
+          color: #888 !important;
+        }
+      </style>
+
+      <button type="submit" class="btn" style="width:100%; padding: 12px; font-size: 1.1rem;">
+        Sign In
+      </button>
+
+      <input type="hidden" name="next" value="{{ next }}">
+    </form>
+
+    <div style="text-align:center; margin-top: 20px; color: var(--text-secondary);">
+      <a href="{% url 'password_reset' %}" style="color: var(--accent-red); text-decoration:none;">
+        Forgot password?
+      </a>
+    </div>
+  </div>
+{% endblock %}

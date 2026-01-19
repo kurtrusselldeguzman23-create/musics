@@ -1,0 +1,26 @@
+{% extends 'music/base.html' %}
+
+{% block title %}Upload Track{% endblock %}
+
+{% block content %}
+  <h1>Upload Track</h1>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label for="{{ form.title.id_for_label }}">Track Title</label>
+    {{ form.title }}
+
+    <label for="{{ form.artist.id_for_label }}">Artist (optional)</label>
+    {{ form.artist }}
+
+    <label for="{{ form.audio_file.id_for_label }}">Audio File</label>
+    {{ form.audio_file }}
+
+    <button type="submit" class="btn" style="margin-top:1.5rem;">Upload Track</button>
+  </form>
+
+  <p style="color:#888; margin-top:1.5rem; font-size:0.9rem;">
+    Supported formats: mp3, wav, ogg, m4a, flac
+  </p>
+{% endblock %}

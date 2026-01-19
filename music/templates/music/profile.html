@@ -1,0 +1,58 @@
+{% extends 'music/base.html' %}
+{% load static %}
+
+{% block title %}Profile - {{ user.username }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 800px; margin: 2rem auto;">
+  <h1 style="text-align: center; margin-bottom: 2rem;">Your Profile</h1>
+
+  <div style="background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; text-align: center;">
+    
+    <!-- Avatar Circle -->
+    <div style="width: 130px; height: 130px; background: linear-gradient(135deg, var(--accent-red), #a51c30); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: bold; color: white; border: 5px solid var(--accent-red);">
+      {{ user.username|first|upper }}
+    </div>
+
+    <h2 style="margin: 0.5rem 0; font-size: 1.8rem;">{{ user.username }}</h2>
+    <p style="color: var(--text-secondary); font-size: 1.1rem;">
+      Member since {{ user.date_joined|date:"F Y" }}
+    </p>
+
+    <div style="margin: 2.5rem 0; padding: 1.5rem; background: #111; border-radius: 10px;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; text-align: left;">
+        <div>
+          <strong style="color: var(--text-secondary);">Email</strong><br>
+          <span style="font-size: 1.1rem;">{{ user.email|default:"Not set" }}</span>
+        </div>
+        <div>
+          <strong style="color: var(--text-secondary);">Full Name</strong><br>
+          <span style="font-size: 1.1rem;">{{ user.get_full_name|default:"Not set" }}</span>
+        </div>
+        <div>
+          <strong style="color: var(--text-secondary);">Tracks Uploaded</strong><br>
+          <span style="font-size: 1.4rem; color: var(--accent-red);">{{ user.track_set.count }}</span>
+        </div>
+        <div>
+          <strong style="color: var(--text-secondary);">Playlists Created</strong><br>
+          <span style="font-size: 1.4rem; color: var(--accent-red);">{{ user.playlists.count }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 2rem;">
+      <a href="{% url 'password_change' %}" class="btn" style="margin: 0 0.5rem;">
+        Change Password
+      </a>
+      <a href="{% url 'my_playlists' %}" class="btn btn-outline" style="margin: 0 0.5rem;">
+        My Playlists
+      </a>
+    </div>
+
+    <p style="margin-top: 2rem; color: #888;">
+      <a href="{% url 'upload_track' %}">Upload New Track</a> • 
+      <a href="{% url 'track_list' %}">Browse All Tracks</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

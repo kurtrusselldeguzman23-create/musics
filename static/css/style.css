@@ -1,0 +1,375 @@
+css
+
+/* User menu / dropdown */
+.user-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.user-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.6rem 1rem;
+  transition: color 0.2s;
+}
+
+.user-btn:hover {
+  color: var(--accent-red);
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 180px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  z-index: 200;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.user-menu:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-item {
+  display: block;
+  padding: 0.9rem 1.4rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.15s;
+}
+
+.dropdown-item:hover {
+  background: rgba(230, 57, 70, 0.12);
+  color: var(--accent-red);
+}
+
+.logout {
+  color: #ff6b6b !important;
+}
+
+.logout:hover {
+  background: rgba(255, 107, 107, 0.15) !important;
+  color: #ff8787 !important;
+}
+
+.dropdown-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0.4rem 0;
+}
+
+ :root {
+      --bg-primary: #0f0f0f;       /* almost black */
+      --bg-secondary: #1a1a1a;
+      --text-primary: #ffffff;     /* white */
+      --text-secondary: #cccccc;
+      --accent-red: #e63946;       /* vivid red */
+      --accent-red-dark: #b32d38;
+      --border: #333333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(to bottom, #111, #0a0a0a);
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      margin-left: 1.8rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--accent-red);
+    }
+
+    main {
+      padding: 2.5rem 0;
+    }
+
+    h1, h2 {
+      color: var(--accent-red);
+      margin-bottom: 1.2rem;
+    }
+
+    .track {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      margin-bottom: 1.2rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .track:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(230, 57, 70, 0.15);
+    }
+
+    .track-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .track-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .track-artist {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 0.8rem;
+      filter: brightness(0.9);
+    }
+
+    audio::-webkit-media-controls-panel {
+      background: #222;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent-red);
+      color: white;
+      padding: 0.7rem 1.4rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--accent-red-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--accent-red);
+      color: var(--accent-red);
+    }
+
+    .btn-outline:hover {
+      background: rgba(230, 57, 70, 0.08);
+    }
+
+    form {
+      background: var(--bg-secondary);
+      padding: 1.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    input[type="text"],
+    input[type="file"] {
+      width: 100%;
+      padding: 0.9rem;
+      margin: 0.6rem 0;
+      background: #222;
+      border: 1px solid #444;
+      border-radius: 6px;
+      color: white;
+      font-size: 1rem;
+    }
+
+    label {
+      display: block;
+      margin: 0.9rem 0 0.4rem;
+      color: var(--text-secondary);
+    }
+
+    .message {
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+    }
+
+    .error {
+      background: rgba(230, 57, 70, 0.15);
+      color: #ffcccc;
+      border: 1px solid #b32d38;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: #666;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+
+    /* User menu / dropdown – improved version with delay & smooth transition */
+
+.user-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.user-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.6rem 1rem;
+  transition: color 0.2s;
+}
+
+.user-btn:hover,
+.user-btn:focus {
+  color: var(--accent-red);
+  outline: none;
+}
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 5px);           /* small gap to reduce accidental close */
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 180px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  z-index: 200;
+  overflow: hidden;
+
+  /* Improved visibility & animation */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out,
+    visibility 0s linear 0.3s;     /* ← 300 ms delay before it fully disappears */
+}
+
+.user-menu:hover .dropdown-menu,
+.user-menu:focus-within .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s, 0s, 0s;     /* instant appear, delayed hide */
+}
+
+/* Invisible bridge – helps when moving mouse down to the menu */
+.user-menu::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 12px;                     /* forgiving area – you can make it 8–15px */
+}
+
+/* Menu items */
+.dropdown-item {
+  display: block;
+  padding: 0.9rem 1.4rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.15s;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: rgba(230, 57, 70, 0.12);
+  color: var(--accent-red);
+  outline: none;
+}
+
+.logout {
+  color: #ff6b6b !important;
+}
+
+.logout:hover,
+.logout:focus {
+  background: rgba(255, 107, 107, 0.15) !important;
+  color: #ff8787 !important;
+}
+
+.dropdown-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0.4rem 0;
+}
+
+.track-menu {
+  position: relative;
+}
+
+.menu-btn:hover {
+  color: var(--accent-red) !important;
+}
+
+.track-dropdown {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.dropdown-item:hover {
+  background: rgba(230, 57, 70, 0.12);
+  color: var(--accent-red);
+}

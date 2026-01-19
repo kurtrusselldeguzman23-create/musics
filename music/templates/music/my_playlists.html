@@ -1,0 +1,19 @@
+{% extends 'music/base.html' %}
+
+{% block title %}My Playlists{% endblock %}
+
+{% block content %}
+  <h1>My Playlists</h1>
+
+  <a href="{% url 'playlist_create' %}" class="btn">Create New Playlist</a>
+
+  {% for playlist in playlists %}
+    <div class="track" style="margin:1rem 0;">
+      <h3><a href="{% url 'playlist_detail' playlist.id %}">{{ playlist.name }}</a></h3>
+      <p>{{ playlist.description|truncatewords:20 }}</p>
+      <small>{{ playlist.tracks.count }} songs • Created {{ playlist.created_at|date:"SHORT_DATE_FORMAT" }}</small>
+    </div>
+  {% empty %}
+    <p>You don't have any playlists yet.</p>
+  {% endfor %}
+{% endblock %}
